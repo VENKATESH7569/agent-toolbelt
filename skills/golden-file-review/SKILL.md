@@ -9,7 +9,7 @@ description: Review snapshot and golden fixture changes when tests pin generated
 2. Compare the committed expected output against the newly generated output. Describe the changed fields, records, or rendered behavior. Look for timestamps, machine paths, unstable ordering, random seeds, and dependency-specific rendering.
 3. For a suspected environmental difference, hold that input constant and rerun the same focused test. Keep meaningful changes visible. Avoid stripping fields just to make a snapshot pass.
 4. If the change is intentional, write down the old behavior, the intended new behavior, and the exact focused check that justifies the new output. Regenerate only the affected fixture using the project command.
-5. Rerun the focused test and check the entire fixture diff. Review nearby snapshots for unexplained churn. Report which inputs and runtime versions you used.
+5. Rerun the focused test. Run `git diff --name-only HEAD` from the repository root to list changed tracked files, including staged changes, and use `git status --short` to spot new untracked fixtures. Investigate unexpected paths anywhere in the repository before reviewing the full fixture diff. Report which inputs and runtime versions you used.
 
 ## Example
 
